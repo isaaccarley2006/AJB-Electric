@@ -130,7 +130,7 @@ const ServicesPage = () => {
 
         {/* Wave Bottom */}
         <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" className="w-full h-auto">
+          <svg viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" className="w-full h-14">
             <path
               d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z"
               fill="white"
@@ -178,15 +178,15 @@ const ServicesPage = () => {
                   <p className="text-white/80 text-sm">Trusted and certified</p>
                 </div>
                 <CardContent className="p-6">
-                  <div className="space-y-4">
+                  <div className="space-y-3">
                     {[
-                      { name: 'NAPIT', desc: 'Approved Contractor' },
-                      { name: 'TrustMark', desc: 'Government Endorsed' },
-                      { name: 'FSB', desc: 'Member' },
+                      { src: '/NAPIT.png', alt: 'NAPIT Approved Contractor', desc: 'Approved Contractor' },
+                      { src: '/TrustMark.png', alt: 'TrustMark Government Endorsed', desc: 'Government Endorsed' },
+                      { src: '/FSB.png', alt: 'FSB Member', desc: 'Member' },
                     ].map((acc, index) => (
-                      <div key={index} className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
-                          <span className="text-primary font-bold text-xs">{acc.name}</span>
+                      <div key={index} className="flex items-center gap-3 p-2 rounded-lg bg-muted">
+                        <div className="w-16 h-10 flex-shrink-0 flex items-center justify-center bg-white rounded-lg px-1 py-1">
+                          <img src={acc.src} alt={acc.alt} className="max-h-full max-w-full object-contain" />
                         </div>
                         <span className="text-sm text-muted-foreground">{acc.desc}</span>
                       </div>
@@ -219,6 +219,12 @@ const ServicesPage = () => {
       <section className="py-16 bg-muted">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider mb-4 block text-center">
+              Building Regulations
+            </span>
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
+              Part P Compliance — We Handle It All
+            </h2>
             <p className="text-muted-foreground text-center mb-8 leading-relaxed">
               We will deal with all aspects of Part P Building Regulations for you. There will be
               no additional building-control charges for the electrical work that we carry out and
@@ -249,7 +255,7 @@ const ServicesPage = () => {
               <div className="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <AlertTriangle className="w-8 h-8 text-secondary" />
               </div>
-              <h2 className="text-3xl font-bold text-primary mb-4">Did You Know...?</h2>
+              <h2 className="text-3xl font-bold text-foreground mb-4">Did You Know...?</h2>
             </div>
 
             <div className="space-y-4">

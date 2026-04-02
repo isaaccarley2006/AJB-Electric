@@ -74,7 +74,7 @@ const AboutPage = () => {
 
         {/* Wave Bottom */}
         <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" className="w-full h-auto">
+          <svg viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" className="w-full h-14">
             <path
               d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z"
               fill="white"
@@ -130,26 +130,26 @@ const AboutPage = () => {
 
             {/* Images */}
             <div className="space-y-6">
-              <div className="rounded-2xl overflow-hidden shadow-lg">
-                <img
-                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&h=350&fit=crop"
-                  alt="Kitchen before electrical work"
-                  className="w-full h-64 object-cover"
-                />
-                <div className="bg-muted p-4 text-center">
-                  <span className="text-sm font-medium text-muted-foreground">Kitchen - Before</span>
+              <div>
+                <div className="rounded-2xl overflow-hidden shadow-lg">
+                  <img
+                    src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&h=350&fit=crop"
+                    alt="Kitchen before electrical work"
+                    className="w-full h-64 object-cover"
+                  />
                 </div>
+                <p className="text-center text-sm font-medium text-muted-foreground mt-3">Kitchen — Before</p>
               </div>
 
-              <div className="rounded-2xl overflow-hidden shadow-lg">
-                <img
-                  src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=350&fit=crop"
-                  alt="Kitchen after electrical work"
-                  className="w-full h-64 object-cover"
-                />
-                <div className="bg-muted p-4 text-center">
-                  <span className="text-sm font-medium text-muted-foreground">Kitchen - After</span>
+              <div>
+                <div className="rounded-2xl overflow-hidden shadow-lg">
+                  <img
+                    src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=350&fit=crop"
+                    alt="Kitchen after electrical work"
+                    className="w-full h-64 object-cover"
+                  />
                 </div>
+                <p className="text-center text-sm font-medium text-muted-foreground mt-3">Kitchen — After</p>
               </div>
             </div>
           </div>
@@ -171,7 +171,7 @@ const AboutPage = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 [&>:last-child]:md:col-start-1 [&>:last-child]:lg:col-start-2">
             {qualifications.map((item, index) => (
               <div
                 key={index}
@@ -198,17 +198,21 @@ const AboutPage = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+          <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16">
             {[
-              { name: 'NAPIT', tagline: 'Approved Contractor' },
-              { name: 'TrustMark', tagline: 'Government Endorsed Quality' },
-              { name: 'FSB', tagline: 'Member' },
+              { src: '/NAPIT.png', alt: 'NAPIT Approved Contractor', tagline: 'Approved Contractor' },
+              { src: '/TrustMark.png', alt: 'TrustMark Government Endorsed Quality', tagline: 'Government Endorsed Quality' },
+              { src: '/FSB.png', alt: 'FSB Member', tagline: 'Member' },
             ].map((acc, index) => (
               <div key={index} className="text-center">
-                <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-3">
-                  <span className="text-primary font-bold text-lg">{acc.name}</span>
+                <div className="h-20 w-44 bg-white border border-border rounded-xl shadow-card flex items-center justify-center mx-auto mb-3 px-4 py-2">
+                  <img
+                    src={acc.src}
+                    alt={acc.alt}
+                    className="max-h-full max-w-full object-contain"
+                  />
                 </div>
-                <span className="text-sm text-muted-foreground">{acc.tagline}</span>
+                <span className="text-sm text-muted-foreground font-medium">{acc.tagline}</span>
               </div>
             ))}
           </div>
@@ -219,6 +223,7 @@ const AboutPage = () => {
       <section className="py-20 bg-primary relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-72 h-72 bg-secondary rounded-full blur-3xl" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10">

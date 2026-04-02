@@ -161,7 +161,7 @@ const HomePage = () => {
                 </div>
 
                 {/* Floating Badge */}
-                <div className="absolute -bottom-6 -left-6 bg-secondary text-foreground px-6 py-4 rounded-2xl shadow-xl">
+                <div className="absolute -bottom-6 -right-6 bg-secondary text-foreground px-6 py-4 rounded-2xl shadow-xl">
                   <div className="flex items-center gap-3">
                     <Zap className="w-8 h-8" />
                     <div>
@@ -198,7 +198,7 @@ const HomePage = () => {
             {features.map((feature, index) => (
               <div
                 key={index}
-                className="text-center p-6 rounded-2xl bg-accent hover:bg-accent-dark transition-colors duration-300"
+                className="text-center p-6 rounded-xl bg-white shadow-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
                   <feature.icon className="w-7 h-7 text-primary" />

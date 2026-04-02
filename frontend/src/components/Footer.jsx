@@ -19,21 +19,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative">
-      {/* Wave Divider */}
-      <div className="absolute top-0 left-0 right-0 overflow-hidden leading-none transform -translate-y-full">
-        <svg
-          className="relative block w-full h-20"
-          viewBox="0 0 1200 120"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
-            className="fill-white"
-          />
-        </svg>
-      </div>
-
+    <footer>
       {/* Main Footer */}
       <div className="bg-primary pt-16 pb-8">
         <div className="container mx-auto px-4">
@@ -53,12 +39,12 @@ const Footer = () => {
                 A small, family run electrical business serving Grantham and surrounding areas with friendly, professional and reliable service.
               </p>
               <div className="flex gap-3">
-                {accreditations.map((acc, index) => (
+                {['/NAPIT.png', '/TrustMark.png', '/FSB.png'].map((src, index) => (
                   <div
                     key={index}
-                    className="bg-white/10 backdrop-blur-sm px-3 py-2 rounded-lg text-center"
+                    className="bg-white rounded-lg px-2 py-1.5 flex items-center justify-center w-14 h-9"
                   >
-                    <span className="text-white font-bold text-xs block">{acc.name}</span>
+                    <img src={src} alt={accreditations[index].name} className="max-h-full max-w-full object-contain" />
                   </div>
                 ))}
               </div>
