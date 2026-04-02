@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Brand Colors - A J Boyle Electrical */
+    --primary: 168 85% 29%; /* Dark teal green #0F7B6C */
+    --primary-light: 168 70% 40%;
+    --primary-dark: 168 90% 22%;
+    --primary-glow: 168 60% 50%;
+    
+    --secondary: 45 95% 55%; /* Yellow/amber accent */
+    --secondary-light: 45 90% 65%;
+    
+    --accent: 168 40% 95%; /* Light teal tint */
+    --accent-dark: 168 30% 90%;
+    
+    /* Neutrals */
+    --background: 0 0% 100%;
+    --foreground: 220 20% 15%;
+    --muted: 220 15% 96%;
+    --muted-foreground: 220 10% 45%;
+    
+    /* Card & Components */
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 15%;
+    
+    /* UI States */
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 168 85% 29%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 70% 45%;
+    --warning: 38 92% 50%;
+    
+    /* Radius */
+    --radius: 0.625rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(168 85% 29%), hsl(168 70% 40%));
+    --gradient-hero: linear-gradient(180deg, hsl(168 85% 29%) 0%, hsl(168 90% 22%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(168 40% 97%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-wave: linear-gradient(135deg, hsl(168 85% 29%) 0%, hsl(168 70% 35%) 50%, hsl(168 85% 29%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-glow: 0 0 40px hsl(168 85% 29% / 0.3);
+    --shadow-card: 0 4px 20px -2px rgb(0 0 0 / 0.08);
+    
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+  }
+
+  [data-debug-wrapper="true"] {
+    display: contents !important;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white font-semibold py-3 px-6 rounded-lg;
+    transition: all var(--transition-base);
+  }
+  
+  .btn-primary:hover {
+    @apply bg-primary/90;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-xl p-6;
+    box-shadow: var(--shadow-card);
+    transition: all var(--transition-smooth);
+  }
+
+  .card-elevated:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold text-foreground;
+  }
+
+  .section-subheading {
+    @apply text-lg text-muted-foreground max-w-2xl;
+  }
+
+  .wave-divider {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wave-divider::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: var(--gradient-wave);
+    clip-path: ellipse(70% 60% at 50% 100%);
+  }
+
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md rounded-2xl border border-white/20;
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+}
