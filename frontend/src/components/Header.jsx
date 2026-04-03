@@ -37,22 +37,15 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="relative">
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-bold text-xl transition-all duration-300 ${
-                isScrolled ? 'bg-primary text-white' : 'bg-white text-primary'
-              }`}>
-                AJB
-              </div>
-            </div>
             <div className="hidden sm:block">
-              <h1 className={`font-bold text-lg leading-tight transition-colors duration-300 ${
+              <h1 className={`font-bold text-2xl leading-tight transition-colors duration-300 ${
                 isScrolled ? 'text-foreground' : 'text-white'
               }`}>
                 A J Boyle Electrical
               </h1>
-              <p className={`text-xs italic transition-colors duration-300 ${
+              <p className={`text-sm italic transition-colors duration-300 ${
                 isScrolled ? 'text-muted-foreground' : 'text-white/80'
-              }`}>
+              }`} style={{ fontFamily: "'Playfair Display', serif" }}>
                 All electrical work undertaken
               </p>
             </div>
